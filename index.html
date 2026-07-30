@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUIDI SAS — Ficha de Evaluación de Propiedad</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#1F2A44;
+    --gold:#B08D57;
+    --green:#1E8E3E;
+    --green-bg:#E6F4EA;
+    --yellow:#B7791F;
+    --yellow-bg:#FCF3DA;
+    --red:#C0392B;
+    --red-bg:#FBEAE8;
+    --border:#E1E4EA;
+    --text:#22262E;
+    --muted:#6B7280;
+    --bg:#F5F6F8;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  .page{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+  header{
+    background:var(--navy);
+    color:#fff;
+    padding:28px 32px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}
+  header p{margin:4px 0 0;color:#C9D2E3;font-size:.95rem}
+  .print-btn{
+    background:var(--gold);color:#fff;border:none;border-radius:8px;
+    padding:10px 18px;font-size:.95rem;font-weight:600;cursor:pointer;
+  }
+  .print-btn:hover{opacity:.9}
+  .test-btn{background:#fff;color:var(--navy);border:1px solid rgba(255,255,255,.5)}
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    padding:24px 28px;margin-top:22px;
+  }
+  .card h2{
+    margin:0 0 18px;font-size:1.15rem;color:var(--navy);
+    display:flex;align-items:center;gap:10px;
+  }
+  .step{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;background:var(--navy);
+    color:#fff;font-size:.85rem;font-weight:700;flex:none;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+  input[type=text],input[type=date],input[type=number]{
+    width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;
+    font-size:1rem;font-family:inherit;color:var(--text);background:#fff;
+  }
+  input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .field{margin-bottom:14px}
+
+  /* --- matriz --- */
+  .crit-row{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:10px 16px;padding:12px 0;border-bottom:1px solid var(--border);
+  }
+  .crit-row:last-child{border-bottom:none}
+  .crit-info{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+  .crit-name{font-size:.95rem}
+  .crit-peso{
+    font-size:.75rem;color:var(--muted);background:#F0F1F4;padding:4px 8px;
+    border-radius:6px;text-align:center;white-space:nowrap;flex:none;
+  }
+  .crit-control{display:flex;align-items:center;gap:12px;flex:0 0 auto;margin-left:auto}
+  .crit-nota select{
+    padding:8px 10px;border:1px solid var(--border);border-radius:8px;
+    font-size:1rem;text-align:center;background:#fff;min-width:64px;
+  }
+  .crit-puntos{text-align:right;font-weight:700;color:var(--navy);min-width:52px}
+  .col-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+  .crit-control .col-head:first-child{min-width:64px;text-align:center}
+  .crit-control .col-head:last-child{min-width:52px;text-align:right}
+
+  .score-box{
+    margin-top:18px;padding:22px;border-radius:12px;text-align:center;
+    transition:background .2s,color .2s;
+  }
+  .score-box .num{font-size:3rem;font-weight:800;line-height:1}
+  .score-box .label{font-size:1.1rem;font-weight:700;margin-top:6px}
+  .score-box .hint{font-size:.85rem;margin-top:4px;opacity:.8}
+
+  /* --- financiero --- */
+  .result-line{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:10px 0;border-bottom:1px dashed var(--border);font-size:.98rem;
+  }
+  .result-line:last-child{border-bottom:none}
+  .result-line.total{font-weight:800;font-size:1.15rem;color:var(--navy);border-top:2px solid var(--navy);margin-top:6px;padding-top:14px}
+  .result-line .val{font-weight:700}
+  .muted-small{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+  .decision-banner{
+    margin-top:22px;border-radius:12px;padding:24px;text-align:center;
+  }
+  .decision-banner .title{font-size:1.6rem;font-weight:800}
+  .decision-banner .sub{font-size:.95rem;margin-top:6px;opacity:.85}
+
+  .green{background:var(--green-bg);color:var(--green)}
+  .yellow{background:var(--yellow-bg);color:var(--yellow)}
+  .red{background:var(--red-bg);color:var(--red)}
+
+  textarea{
+    width:100%;min-height:90px;padding:12px;border:1px solid var(--border);
+    border-radius:8px;font-family:inherit;font-size:1rem;resize:vertical;
+  }
+  .checks{display:flex;gap:24px;margin-top:12px;flex-wrap:wrap}
+  .checks label{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--text);font-weight:600}
+  .checks input{width:20px;height:20px}
+
+  .sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  .sign-line{border-top:1px solid var(--text);padding-top:8px;font-size:.85rem;color:var(--muted);text-align:center}
+
+  .foto-box{
+    border:2px dashed var(--border);border-radius:12px;height:180px;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:.9rem;text-align:center;
+  }
+
+  footer.note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
+
+  @media (max-width:900px){
+    .grid3{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .page{padding:16px 12px 60px}
+    header{padding:20px}
+    header h1{font-size:1.4rem}
+    .card{padding:18px 16px}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .score-box .num{font-size:2.3rem}
+    .decision-banner .title{font-size:1.3rem}
+    .sign-grid{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:400px){
+    .crit-control{margin-left:0;width:100%;justify-content:space-between}
+    .crit-info{flex:1 1 100%}
+  }
+  @media print{
+    body{background:#fff}
+    .print-btn,.test-btn{display:none}
+    .card{break-inside:avoid;border:1px solid #ccc}
+    header{background:#fff !important;color:var(--navy) !important;border:2px solid var(--navy)}
+    header p{color:var(--navy) !important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>GUIDI SAS</h1>
+      <p>Ficha de evaluación de propiedades — Comité de Inversiones</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="print-btn test-btn" onclick="cargarDatosPrueba()">🧪 Cargar datos de prueba</button>
+      <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+    </div>
+  </header>
+
+  <!-- DATOS GENERALES -->
+  <div class="card">
+    <h2><span class="step">1</span> Datos de la propiedad</h2>
+    <div class="grid2">
+      <div class="field">
+        <label>Nombre / referencia de la propiedad</label>
+        <input type="text" id="nombre" placeholder="Ej: Apartamento Barrio La Julita">
+      </div>
+      <div class="field">
+        <label>Fecha de evaluación</label>
+        <input type="date" id="fecha">
+      </div>
+      <div class="field">
+        <label>Dirección</label>
+        <input type="text" id="direccion" placeholder="Dirección completa">
+      </div>
+      <div class="field">
+        <label>Barrio / Sector</label>
+        <input type="text" id="barrio">
+      </div>
+      <div class="field">
+        <label>Área de lote (m²)</label>
+        <input type="number" id="areaLote">
+      </div>
+      <div class="field">
+        <label>Área construida (m²)</label>
+        <input type="number" id="areaConstruida">
+      </div>
+    </div>
+    <div class="foto-box">📷 Espacio para pegar/imprimir la foto principal del inmueble</div>
+  </div>
+
+  <!-- MATRIZ -->
+  <div class="card">
+    <h2><span class="step">2</span> Calificación (0 a 10 en cada criterio)</h2>
+    <div class="crit-row" style="border-bottom:2px solid var(--navy);padding-bottom:8px">
+      <span class="crit-info"><span class="col-head">Criterio</span></span>
+      <span class="crit-control">
+        <span class="col-head">Nota</span>
+        <span class="col-head">Puntos</span>
+      </span>
+    </div>
+    <div id="matrizBody"></div>
+
+    <div class="score-box" id="scoreBox">
+      <div class="num" id="scoreNum">0</div>
+      <div class="label" id="scoreLabel">/ 100 puntos</div>
+      <div class="hint" id="scoreHint">Califique los criterios de arriba</div>
+    </div>
+  </div>
+
+  <!-- FINANCIERO -->
+  <div class="card">
+    <h2><span class="step">3</span> Números del negocio</h2>
+    <div class="grid3">
+      <div class="field">
+        <label>Precio de compra negociado</label>
+        <input type="number" id="precioCompra" placeholder="$">
+      </div>
+      <div class="field">
+        <label>Presupuesto de remodelación</label>
+        <input type="number" id="remodelacion" placeholder="$">
+      </div>
+      <div class="field">
+        <label>Precio esperado de venta</label>
+        <input type="number" id="precioVenta" placeholder="$">
+      </div>
+      <div class="field">
+        <label>Gastos y comisiones (notarías + comisiones compra y venta)</label>
+        <input type="number" id="gastos" placeholder="$">
+        <div class="muted-small">Referencia: suele ser ~8%–10% del precio de compra + venta. Incluye notariales, registro y comisiones inmobiliarias.</div>
+      </div>
+      <div class="field">
+        <label>Tiempo total del proyecto (meses)</label>
+        <input type="number" id="meses" placeholder="Obra + venta">
+      </div>
+      <div class="field">
+        <label>Impuesto de renta a aplicar (%)</label>
+        <input type="number" id="impuesto" value="35">
+        <div class="muted-small">GUIDI SAS tributa la utilidad como renta de sociedad (~35%), no como ganancia ocasional (15%), porque el negocio es comprar y vender inmuebles.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <div class="result-line"><span>Costo total del proyecto</span><span class="val" id="rCostoTotal">$0</span></div>
+      <div class="result-line"><span>Utilidad antes de impuesto</span><span class="val" id="rUtilidadBruta">$0</span></div>
+      <div class="result-line"><span>Impuesto de renta</span><span class="val" id="rImpuesto">$0</span></div>
+      <div class="result-line total"><span>Utilidad neta</span><span class="val" id="rUtilidadNeta">$0</span></div>
+      <div class="result-line"><span>Rentabilidad de la operación (ROI)</span><span class="val" id="rRoi">0%</span></div>
+      <div class="result-line"><span>Rentabilidad anualizada (para comparar con un CDT)</span><span class="val" id="rRoiAnual">0%</span></div>
+    </div>
+  </div>
+
+  <!-- DECISION -->
+  <div class="card">
+    <h2><span class="step">4</span> Conclusión</h2>
+    <div class="decision-banner" id="decisionBanner">
+      <div class="title" id="decisionTitle">Falta información</div>
+      <div class="sub" id="decisionSub">Complete la calificación y los números del negocio</div>
+    </div>
+  </div>
+
+  <!-- COMITE -->
+  <div class="card">
+    <h2><span class="step">5</span> Concepto del Comité de Inversiones</h2>
+    <label>Observaciones del comité</label>
+    <textarea id="observaciones" placeholder="Comentarios, condiciones de la negociación, riesgos a vigilar..."></textarea>
+    <div class="checks">
+      <label><input type="checkbox" name="decisionFinal"> Comprar</label>
+      <label><input type="checkbox" name="decisionFinal"> Renegociar</label>
+      <label><input type="checkbox" name="decisionFinal"> Descartar</label>
+    </div>
+    <div class="sign-grid">
+      <div class="sign-line">Firma — Miembro del comité</div>
+      <div class="sign-line">Firma — Miembro del comité</div>
+    </div>
+  </div>
+
+  <footer class="note">GUIDI SAS · Sistema de Evaluación de Inversión Inmobiliaria — uso interno del Comité de Inversiones</footer>
+</div>
+
+<script>
+const CRITERIOS = [
+  {nombre:"Descuento frente al valor comercial", peso:25},
+  {nombre:"Ubicación y potencial de valorización", peso:20},
+  {nombre:"Facilidad de comercialización", peso:15},
+  {nombre:"Estado estructural", peso:10},
+  {nombre:"Costo estimado de remodelación", peso:10},
+  {nombre:"Tiempo estimado de ejecución", peso:5},
+  {nombre:"Tiempo estimado de venta", peso:5},
+  {nombre:"Situación jurídica", peso:5},
+  {nombre:"Potencial de transformación", peso:5},
+];
+
+const matrizBody = document.getElementById('matrizBody');
+CRITERIOS.forEach((c, i) => {
+  const row = document.createElement('div');
+  row.className = 'crit-row';
+  row.innerHTML = `
+    <span class="crit-info">
+      <span class="crit-name">${c.nombre}</span>
+      <span class="crit-peso">${c.peso} pts</span>
+    </span>
+    <span class="crit-control">
+      <span class="crit-nota">
+        <select data-peso="${c.peso}" data-idx="${i}" onchange="recalcular()">
+          <option value="">—</option>
+          ${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}">${n}</option>`).join('')}
+        </select>
+      </span>
+      <span class="crit-puntos" id="pts-${i}">0.0</span>
+    </span>
+  `;
+  matrizBody.appendChild(row);
+});
+
+function money(n){
+  if (isNaN(n)) return '$0';
+  return '$' + Math.round(n).toLocaleString('es-CO');
+}
+function pct(n){
+  if (!isFinite(n)) return '0%';
+  return (n*100).toFixed(1) + '%';
+}
+
+function recalcular(){
+  // --- matriz ---
+  let total = 0;
+  let answered = 0;
+  document.querySelectorAll('#matrizBody select').forEach(sel=>{
+    const idx = sel.dataset.idx;
+    const peso = parseFloat(sel.dataset.peso);
+    const nota = sel.value === '' ? null : parseFloat(sel.value);
+    const pts = nota === null ? 0 : peso * nota / 10;
+    document.getElementById('pts-'+idx).textContent = pts.toFixed(1);
+    if (nota !== null){ total += pts; answered++; }
+  });
+
+  const scoreBox = document.getElementById('scoreBox');
+  const scoreNum = document.getElementById('scoreNum');
+  const scoreLabel = document.getElementById('scoreLabel');
+  const scoreHint = document.getElementById('scoreHint');
+  scoreNum.textContent = total.toFixed(0);
+  scoreLabel.textContent = '/ 100 puntos';
+
+  let scoreClass = '';
+  let scoreDecisionText = '';
+  if (answered < CRITERIOS.length){
+    scoreClass = '';
+    scoreHint.textContent = `Faltan ${CRITERIOS.length - answered} criterios por calificar`;
+  } else if (total >= 90){
+    scoreClass='green'; scoreDecisionText='Compra inmediata';
+  } else if (total >= 80){
+    scoreClass='green'; scoreDecisionText='Compra recomendada';
+  } else if (total >= 70){
+    scoreClass='yellow'; scoreDecisionText='Requiere nueva negociación';
+  } else {
+    scoreClass='red'; scoreDecisionText='Descartar';
+  }
+  scoreBox.className = 'score-box ' + scoreClass;
+  if (answered === CRITERIOS.length) scoreHint.textContent = scoreDecisionText;
+
+  // --- financiero ---
+  const precioCompra = parseFloat(document.getElementById('precioCompra').value) || 0;
+  const remodelacion = parseFloat(document.getElementById('remodelacion').value) || 0;
+  const precioVenta = parseFloat(document.getElementById('precioVenta').value) || 0;
+  const gastos = parseFloat(document.getElementById('gastos').value) || 0;
+  const meses = parseFloat(document.getElementById('meses').value) || 0;
+  const tasaImpuesto = (parseFloat(document.getElementById('impuesto').value) || 0) / 100;
+
+  const costoTotal = precioCompra + remodelacion + gastos;
+  const utilidadBruta = precioVenta - costoTotal;
+  const impuesto = Math.max(0, utilidadBruta) * tasaImpuesto;
+  const utilidadNeta = utilidadBruta - impuesto;
+  const roi = costoTotal > 0 ? utilidadNeta / costoTotal : 0;
+  const roiAnual = (costoTotal > 0 && meses > 0) ? (roi / meses) * 12 : 0;
+
+  document.getElementById('rCostoTotal').textContent = money(costoTotal);
+  document.getElementById('rUtilidadBruta').textContent = money(utilidadBruta);
+  document.getElementById('rImpuesto').textContent = money(impuesto);
+  document.getElementById('rUtilidadNeta').textContent = money(utilidadNeta);
+  document.getElementById('rRoi').textContent = pct(roi);
+  document.getElementById('rRoiAnual').textContent = pct(roiAnual);
+
+  // --- decision final combinada ---
+  const hasFinancials = precioCompra > 0 && precioVenta > 0 && meses > 0;
+  const banner = document.getElementById('decisionBanner');
+  const title = document.getElementById('decisionTitle');
+  const sub = document.getElementById('decisionSub');
+
+  if (answered < CRITERIOS.length || !hasFinancials){
+    banner.className = 'decision-banner';
+    title.textContent = 'Falta información';
+    sub.textContent = 'Complete la calificación (paso 2) y los números del negocio (paso 3)';
+    return;
+  }
+
+  let cls, txt, subtxt;
+  if (total >= 80 && roiAnual >= 0.12){
+    cls='green'; txt='🟢 COMPRAR'; subtxt='Buena calificación y rentabilidad anual por encima de una inversión segura (referencia ~12% E.A.)';
+  } else if (total >= 70 && roiAnual >= 0.08){
+    cls='yellow'; txt='🟡 RENEGOCIAR'; subtxt='La calificación o la rentabilidad son aceptables pero ajustadas — buscar mejor precio o reducir tiempos/costos antes de comprar';
+  } else {
+    cls='red'; txt='🔴 DESCARTAR'; subtxt='La calificación o la rentabilidad neta no justifican el riesgo de esta operación';
+  }
+  banner.className = 'decision-banner ' + cls;
+  title.textContent = txt;
+  sub.textContent = subtxt;
+}
+
+function cargarDatosPrueba(){
+  document.getElementById('nombre').value = 'Ejemplo — Apartamento Barrio La Julita';
+  document.getElementById('fecha').valueAsDate = new Date();
+  document.getElementById('direccion').value = 'Calle 10 # 15-20';
+  document.getElementById('barrio').value = 'La Julita';
+  document.getElementById('areaLote').value = 0;
+  document.getElementById('areaConstruida').value = 85;
+
+  const notasPrueba = [9, 8, 7, 9, 7, 6, 6, 10, 7]; // mismo orden de CRITERIOS
+  document.querySelectorAll('#matrizBody select').forEach((sel, i) => {
+    sel.value = notasPrueba[i];
+  });
+
+  document.getElementById('precioCompra').value = 460000000;
+  document.getElementById('remodelacion').value = 60000000;
+  document.getElementById('precioVenta').value = 650000000;
+  document.getElementById('gastos').value = 57880000;
+  document.getElementById('meses').value = 7;
+  document.getElementById('impuesto').value = 35;
+
+  document.getElementById('observaciones').value =
+    'Caso de prueba — datos de ejemplo para mostrar cómo funciona la ficha, no es una propiedad real.';
+
+  recalcular();
+}
+
+recalcular();
+</script>
+</body>
+</html>
